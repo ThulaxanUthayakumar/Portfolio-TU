@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thulaxan Uthayakumar — Full Stack Engineer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060d1a;--bg2:#0b1628;--bg3:#0f1f35;
+  --blue:#3b82f6;--blue2:#60a5fa;--blue3:#93c5fd;
+  --cyan:#06b6d4;--green:#22d3ee;
+  --text:#f1f5f9;--text2:#94a3b8;--text3:#475569;
+  --border:rgba(59,130,246,0.15);--border2:rgba(59,130,246,0.3);
+  --card:rgba(11,22,40,0.8);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* GRID BACKGROUND */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.6}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:60px;
+  background:rgba(6,13,26,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Courier New',monospace;font-size:15px;color:var(--blue2);font-weight:700;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:13px;font-weight:500;transition:color .2s;letter-spacing:.5px}
+.nav-links a:hover{color:var(--blue2)}
+.nav-cta{background:transparent;border:1px solid var(--blue);color:var(--blue2);padding:7px 18px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.5px}
+.nav-cta:hover{background:var(--blue);color:#fff}
+
+/* SECTIONS */
+.section{max-width:1140px;margin:0 auto;padding:110px 5%;position:relative;z-index:1}
+.full-section{position:relative;z-index:1}
+.sec-eyebrow{font-family:'Courier New',monospace;font-size:12px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.sec-eyebrow::before{content:'// ';opacity:.5}
+.sec-title{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1.5px;margin-bottom:12px;line-height:1.1}
+.sec-title .accent{color:var(--blue2)}
+.sec-sub{color:var(--text2);font-size:16px;max-width:520px;margin-bottom:56px;line-height:1.7}
+.divbar{width:32px;height:2px;background:var(--blue);border-radius:2px;margin-bottom:56px}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  max-width:1140px;margin:0 auto;padding:80px 5% 60px;position:relative;z-index:1;
+}
+.terminal-window{
+  background:rgba(11,22,40,0.9);border:1px solid var(--border2);
+  border-radius:12px;padding:20px 24px;margin-bottom:40px;
+  max-width:560px;font-family:'Courier New',monospace;font-size:13px;
+}
+.term-bar{display:flex;gap:7px;margin-bottom:16px}
+.term-dot{width:11px;height:11px;border-radius:50%}
+.term-line{color:var(--text2);line-height:2;white-space:nowrap}
+.term-line .prompt{color:var(--cyan)}
+.term-line .cmd{color:var(--blue2)}
+.term-line .out{color:#86efac}
+.term-line .dim{color:var(--text3)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--blue2);vertical-align:middle;animation:blink .9s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-name{font-size:clamp(42px,7vw,80px);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:8px}
+.hero-name .first{color:var(--text)}
+.hero-name .last{color:var(--blue2)}
+.hero-role{
+  font-family:'Courier New',monospace;font-size:18px;color:var(--cyan);
+  margin-bottom:20px;letter-spacing:1px;
+}
+.hero-role::before{content:'> ';color:var(--text3)}
+.hero-desc{font-size:17px;color:var(--text2);max-width:600px;margin-bottom:40px;line-height:1.75}
+.hero-desc strong{color:var(--text)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.btn-main{
+  background:var(--blue);color:#fff;padding:12px 28px;border-radius:7px;
+  text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer;
+  transition:all .2s;letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-main:hover{background:#2563eb;transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;color:var(--text2);padding:12px 28px;border-radius:7px;
+  border:1px solid var(--border2);text-decoration:none;font-weight:600;font-size:14px;
+  transition:all .2s;letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:var(--blue2);color:var(--blue2)}
+
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:520px}
+.hstat{flex:1;padding:18px 20px;text-align:center;border-right:1px solid var(--border)}
+.hstat:last-child{border-right:none}
+.hstat-num{font-size:28px;font-weight:900;color:var(--blue2);font-family:'Courier New',monospace}
+.hstat-lbl{font-size:11px;color:var(--text3);margin-top:2px;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.code-block{
+  background:rgba(11,22,40,0.95);border:1px solid var(--border2);
+  border-radius:12px;overflow:hidden;
+}
+.code-bar{
+  background:rgba(15,31,53,0.8);padding:10px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.code-filename{font-family:'Courier New',monospace;font-size:12px;color:var(--text3)}
+.code-lang{font-size:11px;color:var(--cyan);background:rgba(6,182,212,0.1);padding:2px 8px;border-radius:4px;font-family:'Courier New',monospace}
+.code-body{padding:20px 22px;font-family:'Courier New',monospace;font-size:13px;line-height:2}
+.kw{color:#c084fc}.fn{color:var(--blue2)}.str{color:#86efac}.num{color:#fb923c}
+.prop{color:var(--blue3)}.cmt{color:var(--text3)}.punc{color:var(--text2)}
+.about-text p{color:var(--text2);font-size:15px;line-height:1.85;margin-bottom:18px}
+.about-text p strong{color:var(--text)}
+.ieee-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+  background:rgba(59,130,246,0.08);border:1px solid var(--border2);
+  color:var(--blue3);font-size:13px;font-weight:600;padding:8px 16px;
+  border-radius:7px;text-decoration:none;transition:all .2s;
+}
+.ieee-btn:hover{background:rgba(59,130,246,0.18);border-color:var(--blue2)}
+.ieee-star{color:#fbbf24;font-size:14px}
+.timeline-mini{margin-top:32px;display:flex;flex-direction:column;gap:0}
+.tm-item{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+.tm-item:last-child{border-bottom:none}
+.tm-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:5px;flex-shrink:0;box-shadow:0 0 8px var(--blue)}
+.tm-content .tc-title{font-size:14px;font-weight:700;color:var(--text)}
+.tm-content .tc-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* ── SKILLS ── */
+.skills-bg{background:rgba(11,22,40,0.4);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.skill-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;
+  transition:border-color .25s,transform .25s;
+}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.sk-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sk-icon{
+  width:36px;height:36px;border-radius:8px;background:rgba(59,130,246,0.12);
+  border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;
+}
+.sk-icon svg{width:18px;height:18px;stroke:var(--blue2);fill:none;stroke-width:1.8}
+.sk-name{font-size:13px;font-weight:700;color:var(--blue3);letter-spacing:.5px;text-transform:uppercase}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+.stag{
+  background:rgba(59,130,246,0.07);color:var(--blue3);
+  font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:5px;
+  border:1px solid rgba(59,130,246,0.18);font-family:'Courier New',monospace;
+  transition:background .2s;
+}
+.stag:hover{background:rgba(59,130,246,0.18)}
+
+/* ── PROJECTS ── */
+.proj-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.filt{
+  background:transparent;border:1px solid var(--border);color:var(--text3);
+  padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:all .2s;letter-spacing:.5px;text-transform:uppercase;
+}
+.filt:hover,.filt.active{background:rgba(59,130,246,0.12);border-color:var(--blue2);color:var(--blue2)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px}
+.pcard{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:26px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;
+  position:relative;overflow:hidden;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  opacity:0;transition:opacity .25s;
+}
+.pcard:hover{border-color:var(--border2);transform:translateY(-5px)}
+.pcard:hover::before{opacity:1}
+.pcard.feat{border-color:rgba(59,130,246,0.35)}
+.pcard.feat::before{opacity:1}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.pbadge{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cyan);background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);
+  padding:3px 9px;border-radius:4px;font-family:'Courier New',monospace;
+}
+.pbadge.ieee{color:#fbbf24;background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.25)}
+.plinks{display:flex;gap:8px}
+.plink{
+  width:28px;height:28px;border-radius:7px;background:rgba(59,130,246,0.1);
+  border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;
+  text-decoration:none;color:var(--blue3);transition:all .2s;
+}
+.plink:hover{background:rgba(59,130,246,0.28);transform:scale(1.1)}
+.plink svg{width:13px;height:13px;fill:currentColor}
+.pcard h3{font-size:17px;font-weight:800;margin-bottom:10px;color:var(--text);letter-spacing:-.3px}
+.pcard p{font-size:13.5px;color:var(--text2);line-height:1.75;flex:1;margin-bottom:18px}
+.pstack{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{
+  background:rgba(15,31,53,0.9);color:var(--text3);
+  font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;
+  font-family:'Courier New',monospace;border:1px solid var(--border);
+}
+
+/* ── EXPERIENCE ── */
+.exp-bg{background:rgba(11,22,40,0.4);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.exp-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:28px;transition:border-color .25s;
+}
+.exp-card:hover{border-color:var(--border2)}
+.exp-period{
+  font-family:'Courier New',monospace;font-size:11px;color:var(--cyan);
+  letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.exp-period::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0}
+.exp-title{font-size:20px;font-weight:800;margin-bottom:4px;letter-spacing:-.3px}
+.exp-co{font-size:13px;color:var(--text3);margin-bottom:20px;font-family:'Courier New',monospace}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-list li{font-size:13.5px;color:var(--text2);padding-left:18px;position:relative;line-height:1.65}
+.exp-list li::before{content:'▸';position:absolute;left:0;color:var(--blue2);font-size:11px;top:2px}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-intro{font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:36px}
+.contact-intro strong{color:var(--text)}
+.clinks{display:flex;flex-direction:column;gap:14px}
+.clink-item{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  text-decoration:none;transition:border-color .2s,transform .2s;
+}
+.clink-item:hover{border-color:var(--border2);transform:translateX(4px)}
+.clink-icon{
+  width:38px;height:38px;border-radius:9px;background:rgba(59,130,246,0.1);
+  border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.clink-icon svg{width:16px;height:16px;stroke:var(--blue2);fill:none;stroke-width:2}
+.clink-label{font-size:11px;color:var(--text3);margin-bottom:2px;font-family:'Courier New',monospace;letter-spacing:.5px}
+.clink-val{font-size:13.5px;color:var(--text);font-weight:600}
+.status-panel{
+  background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:30px;
+}
+.status-header{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;animation:glow 2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.status-title{font-size:16px;font-weight:700;color:var(--text)}
+.status-lines{display:flex;flex-direction:column;gap:0;font-family:'Courier New',monospace;font-size:13px;margin-bottom:24px}
+.sl{padding:8px 0;border-bottom:1px solid var(--border);display:flex;gap:10px}
+.sl:last-child{border-bottom:none}
+.sl-key{color:var(--text3);min-width:100px}
+.sl-val{color:#86efac}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);text-align:center;padding:28px 5%;color:var(--text3);font-size:13px;position:relative;z-index:1;font-family:'Courier New',monospace}
+footer a{color:var(--blue2);text-decoration:none}
+
+@media(max-width:768px){
+  .about-grid,.exp-grid,.contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-stats{flex-wrap:wrap}
+  .hstat{min-width:120px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">&lt;<span>thulaxan</span> /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">hire me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="terminal-window">
+    <div class="term-bar">
+      <div class="term-dot" style="background:#ff5f57"></div>
+      <div class="term-dot" style="background:#febc2e"></div>
+      <div class="term-dot" style="background:#28c840"></div>
+      <span style="margin-left:auto;font-family:'Courier New',monospace;font-size:11px;color:var(--text3)">~/portfolio — zsh</span>
+    </div>
+    <div class="term-line"><span class="prompt">thulaxan@dev</span><span class="dim"> ~ </span><span class="cmd">whoami</span></div>
+    <div class="term-line"><span class="out">Full Stack Software Engineer · IEEE Researcher</span></div>
+    <div class="term-line"><span class="prompt">thulaxan@dev</span><span class="dim"> ~ </span><span class="cmd"></span></div>
+    <div class="term-line"><span class="out">✓ Open to new opportunities</span></div>
+    <div class="term-line"><span class="prompt">thulaxan@dev</span><span class="dim"> ~ </span><span class="cursor"></span></div>
+  </div>
+
+  <div class="hero-name">
+    <div class="first">Thulaxan</div>
+    <div class="last">Uthayakumar</div>
+  </div>
+  <div class="hero-role" id="typed-role">Full Stack Engineer</div>
+  <p class="hero-desc">
+    Building <strong>scalable, production-grade</strong> web applications across the full stack.
+    From clean React UIs to RESTful APIs, ERP systems, and AI-powered tools.
+    Based in Sri Lanka — <strong>IEEE published researcher</strong> in Tamil NLP.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-main">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      View Projects
+    </a>
+    <a href="https://github.com/ThulaxanUthayakumar" target="_blank" class="btn-ghost">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub Profile
+    </a>
+    <a href="https://ieeexplore.ieee.org/document/10698527" target="_blank" class="btn-ghost" style="border-color:rgba(251,191,36,0.35);color:#fbbf24">
+      <span style="font-size:14px">★</span> IEEE Paper
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">1+</div><div class="hstat-lbl">Yrs Experience</div></div>
+    <div class="hstat"><div class="hstat-num">10+</div><div class="hstat-lbl">Sites Shipped</div></div>
+    <div class="hstat"><div class="hstat-num">9+</div><div class="hstat-lbl">Projects Built</div></div>
+    <div class="hstat"><div class="hstat-num">50%</div><div class="hstat-lbl">Perf Boost</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="full-section" id="about">
+  <div class="section">
+    <div class="sec-eyebrow">About Me</div>
+    <div class="sec-title">Engineer. Researcher. <span class="accent">Builder.</span></div>
+    <div class="divbar"></div>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm a <strong>Full Stack Software Engineer</strong> from Sri Lanka with hands-on experience at Habb (Pvt) Ltd, where I architect and ship web applications end-to-end — from Figma mockup to cloud deployment on AWS and Azure.</p>
+          <p>I work across the full stack: React frontends, Node.js/Express APIs, Laravel backends, .NET Core services, and MongoDB/SQL databases. I've built everything from <strong>ERP systems and POS platforms</strong> to music streaming apps and AI caption generators.</p>
+          <p>My final-year research project on <strong>Tamil NLP</strong> was published in IEEE — applying Seq2Seq and Transformer models for grammar correction, spell check, and speech-to-text.</p>
+        </div>
+        <a href="https://ieeexplore.ieee.org/document/10698527" target="_blank" class="ieee-btn">
+          <span class="ieee-star">★</span> IEEE — Revolutionizing Tamil Language Analysis (NLP)
+        </a>
+        <div class="timeline-mini">
+          <div class="tm-item"><div class="tm-dot"></div><div class="tm-content"><div class="tc-title">Associate Software Engineer — Habb (Pvt) Ltd</div><div class="tc-sub">May 2024 – Present · Full Stack Development</div></div></div>
+          <div class="tm-item"><div class="tm-dot" style="background:var(--text3);box-shadow:none"></div><div class="tm-content"><div class="tc-title">Intern Software Engineer — EWIS Career Training</div><div class="tc-sub">Mar 2023 – Sep 2023 · R&D Department</div></div></div>
+          <div class="tm-item"><div class="tm-dot" style="background:var(--text3);box-shadow:none"></div><div class="tm-content"><div class="tc-title">BSc (Hons) IT — SLIIT, Malabe</div><div class="tc-sub">2020 – 2024 · Second Class Upper</div></div></div>
+           <div class="tm-item"><div class="tm-dot" style="background:var(--text3);box-shadow:none"></div><div class="tm-content"><div class="tc-title">GCE A/L Mathematics Stream</div><div class="tc-sub">District Rank: 25 · V/Vavuniya Tamil M.M.V</div></div></div>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-bar">
+          <span class="code-filename">developer.ts</span>
+          <span class="code-lang">TypeScript</span>
+        </div>
+        <div class="code-body">
+<span class="kw">const</span> <span class="fn">thulaxan</span> <span class="punc">= {</span><br>
+&nbsp;&nbsp;<span class="prop">name</span><span class="punc">:</span> <span class="str">"Thulaxan Uthayakumar"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">role</span><span class="punc">:</span> <span class="str">"Full Stack Engineer"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">location</span><span class="punc">:</span> <span class="str">"Sri Lanka 🇱🇰"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">stack</span><span class="punc">: [</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"React"</span><span class="punc">,</span> <span class="str">"Node.js"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"PHP/Laravel"</span><span class="punc">,</span> <span class="str">"ASP.NET"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"MongoDB"</span><span class="punc">,</span> <span class="str">"SQL"</span><br>
+&nbsp;&nbsp;<span class="punc">],</span><br>
+&nbsp;&nbsp;<span class="prop">cloud</span><span class="punc">: [</span><span class="str">"AWS"</span><span class="punc">,</span> <span class="str">"Azure"</span><span class="punc">],</span><br>
+&nbsp;&nbsp;<span class="prop">research</span><span class="punc">:</span> <span class="str">"IEEE — Tamil NLP"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">experience</span><span class="punc">:</span> <span class="str">"1+ years"</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">shipped</span><span class="punc">:</span> <span class="num">10</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="prop">available</span><span class="punc">:</span> <span class="kw">true</span><span class="punc">,</span><br>
+&nbsp;&nbsp;<span class="fn">greet</span><span class="punc">() {</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"Let's build something great!"</span><span class="punc">;</span><br>
+&nbsp;&nbsp;<span class="punc">}</span><br>
+<span class="punc">};</span><br>
+<br>
+<span class="cmt">// Currently open to opportunities</span><br>
+<span class="fn">console</span><span class="punc">.</span><span class="fn">log</span><span class="punc">(</span><span class="fn">thulaxan</span><span class="punc">.</span><span class="fn">greet</span><span class="punc">());</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="full-section skills-bg" id="skills">
+  <div class="section">
+    <div class="sec-eyebrow">Tech Stack</div>
+    <div class="sec-title">Skills &amp; <span class="accent">Toolkit</span></div>
+    <div class="divbar"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="sk-name">Languages</div>
+        </div>
+        <div class="skill-tags"><span class="stag">JavaScript</span><span class="stag">TypeScript</span><span class="stag">C#</span><span class="stag">PHP</span><span class="stag">Python</span><span class="stag">Java</span><span class="stag">C++</span><span class="stag">SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="sk-name">Frontend</div>
+        </div>
+        <div class="skill-tags"><span class="stag">React</span><span class="stag">Tailwind CSS</span><span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">jQuery</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5l7 7-7 7"/></svg></div>
+          <div class="sk-name">Backend</div>
+        </div>
+        <div class="skill-tags"><span class="stag">Node.js</span><span class="stag">Express.js</span><span class="stag">Laravel</span><span class="stag">ASP.NET Core</span><span class="stag">REST API</span><span class="stag">GraphQL</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div class="sk-name">Databases</div>
+        </div>
+        <div class="skill-tags"><span class="stag">MongoDB</span><span class="stag">SQL Server</span><span class="stag">MySQL</span><span class="stag">Firebase</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <div class="sk-name">Cloud &amp; DevOps</div>
+        </div>
+        <div class="skill-tags"><span class="stag">AWS</span><span class="stag">Azure</span><span class="stag">Git</span><span class="stag">GitHub</span><span class="stag">Bitbucket</span><span class="stag">WordPress</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">
+          <div class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="sk-name">Tools &amp; Methods</div>
+        </div>
+        <div class="skill-tags"><span class="stag">Figma</span><span class="stag">Agile/Scrum</span><span class="stag">UI/UX</span><span class="stag">SDLC</span><span class="stag">TensorFlow</span><span class="stag">NLP</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="full-section" id="projects">
+  <div class="section">
+    <div class="sec-eyebrow">Portfolio</div>
+    <div class="sec-title">Featured <span class="accent">Projects</span></div>
+    <div class="divbar"></div>
+
+    <div class="proj-filter">
+      <button class="filt active" data-cat="all">All</button>
+      <button class="filt" data-cat="mern">MERN</button>
+      <button class="filt" data-cat="dotnet">.NET / C#</button>
+      <button class="filt" data-cat="ai">AI / ML</button>
+      <button class="filt" data-cat="php">PHP / Laravel</button>
+    </div>
+
+    <div class="proj-grid" id="proj-grid">
+
+      <div class="pcard feat" data-cat="ai">
+        <div class="ptop">
+          <span class="pbadge ieee">★ IEEE Published</span>
+          <div class="plinks">
+            <a href="https://ieeexplore.ieee.org/document/10698527" target="_blank" class="plink" title="IEEE Paper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Tamil Character Plus</h3>
+        <p>Tamil Grammar & Spelling Correction System using Seq2Seq and Text2Text Transformer models. Covers spell check, grammar correction, text summarization, and speech-to-text. Published in IEEE 2024.</p>
+        <div class="pstack"><span class="ptag">Python</span><span class="ptag">TensorFlow</span><span class="ptag">Flask</span><span class="ptag">Seq2Seq</span><span class="ptag">NLP</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <div class="ptop">
+          <span class="pbadge">AI Tool</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/AI-Caption-Generator" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>AI Caption Generator</h3>
+        <p>AI-powered tool that automatically generates descriptive captions for images using deep learning models. Useful for accessibility, social media automation, and content workflows.</p>
+        <div class="pstack"><span class="ptag">Python</span><span class="ptag">Deep Learning</span><span class="ptag">CV</span></div>
+      </div>
+
+      <div class="pcard" data-cat="mern">
+        <div class="ptop">
+          <span class="pbadge">Feedback</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/feedpulse" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>FeedPulse</h3>
+        <p>Feedback and review platform with real-time pulse tracking and structured feedback workflows. Users can submit, manage, and analyze feedback across teams and products.</p>
+        <div class="pstack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span><span class="ptag">Express.js</span></div>
+      </div>
+
+      <div class="pcard" data-cat="mern">
+        <div class="ptop">
+          <span class="pbadge">Healthcare</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/E-Medicine" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>E-Medicine</h3>
+        <p>Online medicine platform for browsing, ordering, and managing prescriptions digitally. Features product listings, cart management, and order tracking for seamless healthcare access.</p>
+        <div class="pstack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span></div>
+      </div>
+
+      <div class="pcard" data-cat="dotnet">
+        <div class="ptop">
+          <span class="pbadge">Web API</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/PokemonReviewApp" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Pokemon Review App</h3>
+        <p>Clean-architecture RESTful API for reviewing and rating Pokémon. Built with ASP.NET Core, DTO mapping, repository pattern, and Entity Framework — a showcase of .NET best practices.</p>
+        <div class="pstack"><span class="ptag">ASP.NET Core</span><span class="ptag">C#</span><span class="ptag">EF Core</span><span class="ptag">SQL Server</span></div>
+      </div>
+
+      <div class="pcard" data-cat="dotnet">
+        <div class="ptop">
+          <span class="pbadge">E-Commerce</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/BookPulse" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>BookPulse</h3>
+        <p>Full-featured online bookshop with product/category management, shopping cart, order processing, and user administration built on the ASP.NET 8 ecosystem with clean MVC patterns.</p>
+        <div class="pstack"><span class="ptag">ASP.NET 8</span><span class="ptag">C#</span><span class="ptag">SQL Server</span><span class="ptag">MVC</span></div>
+      </div>
+
+      <div class="pcard" data-cat="mern">
+        <div class="ptop">
+          <span class="pbadge">E-Commerce</span>
+          <div class="plinks">
+            <a href="https://github.com/ThulaxanUthayakumar/Ecommerce" target="_blank" class="plink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <h3>Ecommerce Platform</h3>
+        <p>Modern MERN e-commerce web app with product listings, cart, user authentication, and full order management. Clean UI with optimized API design and secure JWT auth flows.</p>
+        <div class="pstack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span><span class="ptag">JWT</span></div>
+      </div>
+
+      <div class="pcard" data-cat="mern">
+        <div class="ptop"><span class="pbadge">Enterprise</span></div>
+        <h3>ERP System</h3>
+        <p>Scalable ERP integrating HR, Finance, Inventory, and Operations modules with RESTful APIs, role-based access control, and performance-optimized database architecture.</p>
+        <div class="pstack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span><span class="ptag">RBAC</span></div>
+      </div>
+
+      <div class="pcard" data-cat="php">
+        <div class="ptop"><span class="pbadge">POS</span></div>
+        <h3>Point-of-Sale Platform</h3>
+        <p>Full-featured POS system with billing, inventory tracking, and invoice generation. Features analytics dashboards for sales insights and role-based access management for multi-staff use.</p>
+        <div class="pstack"><span class="ptag">PHP</span><span class="ptag">Laravel</span><span class="ptag">MySQL</span><span class="ptag">Blade</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="full-section exp-bg" id="experience">
+  <div class="section">
+    <div class="sec-eyebrow">Career</div>
+    <div class="sec-title">Work <span class="accent">Experience</span></div>
+    <div class="divbar"></div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-period">May 2024 — Present &nbsp;·&nbsp; Current</div>
+        <div class="exp-title">Associate Software Engineer</div>
+        <div class="exp-co">Habb (Pvt) Ltd // Software Development</div>
+        <ul class="exp-list">
+          <li>Designed and deployed 10+ production web applications across e-commerce, hospitality, education, and enterprise sectors.</li>
+          <li>Led development of a MERN Stack ERP with HR, Finance, Inventory, and Operations modules.</li>
+          <li>Built a full POS system in PHP/Laravel with analytics dashboards and RBAC.</li>
+          <li>Maintained 3+ WordPress sites with SEO, payment gateway integration, and responsive design.</li>
+          <li>Ran Agile sprints, code reviews, and cross-functional team collaboration.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="stag">React</span><span class="stag">Node.js</span><span class="stag">PHP</span><span class="stag">Laravel</span><span class="stag">MongoDB</span><span class="stag">AWS</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-period">Mar 2023 — Sep 2023 &nbsp;·&nbsp; Internship</div>
+        <div class="exp-title">Intern Software Engineer</div>
+        <div class="exp-co">EWIS Career Training (Pvt.) Ltd // R&amp;D</div>
+        <ul class="exp-list">
+          <li>Built a GraphQL subservice independently → improved system performance by 50%.</li>
+          <li>Contributed to HRM system, lecture payment platform, and hospital management project (MERN).</li>
+          <li>Fixed bugs and enhanced UI in legacy PHP systems.</li>
+          <li>Gathered client requirements and translated them into technical specs and diagrams.</li>
+          <li>Recognised for strong problem-solving and fast learning in a fast-paced R&amp;D team.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="stag">Java</span><span class="stag">GraphQL</span><span class="stag">PHP</span><span class="stag">MERN</span><span class="stag">Azure</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="full-section" id="contact">
+  <div class="section">
+    <div class="sec-eyebrow">Get In Touch</div>
+    <div class="sec-title">Let's <span class="accent">Build Together</span></div>
+    <div class="divbar"></div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I'm open to <strong>full-time roles, freelance projects,</strong> and <strong>remote opportunities</strong>. Whether you have a product idea or just want to connect — I'd love to hear from you.</p>
+        <div class="clinks">
+          <a href="mailto:thulaxanuthayakumar@gmail.com" class="clink-item">
+            <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="clink-label">email</div><div class="clink-val">thulaxanuthayakumar@gmail.com</div></div>
+          </a>
+          <a href="https://linkedin.com/in/thulaxan" target="_blank" class="clink-item">
+            <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+            <div><div class="clink-label">linkedin</div><div class="clink-val">linkedin.com/in/thulaxan</div></div>
+          </a>
+          <a href="https://github.com/ThulaxanUthayakumar" target="_blank" class="clink-item">
+            <div class="clink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+            <div><div class="clink-label">github</div><div class="clink-val">github.com/ThulaxanUthayakumar</div></div>
+          </a>
+          <a href="https://ieeexplore.ieee.org/document/10698527" target="_blank" class="clink-item" style="border-color:rgba(251,191,36,0.2)">
+            <div class="clink-icon" style="border-color:rgba(251,191,36,0.3);background:rgba(251,191,36,0.08)"><svg viewBox="0 0 24 24" stroke="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div><div class="clink-label">ieee publication</div><div class="clink-val" style="color:#fbbf24">Tamil NLP Research Paper</div></div>
+          </a>
+          <a href="tel:+94765369064" class="clink-item">
+            <div class="clink-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3-8.59A2 2 0 012.11 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="clink-label">phone</div><div class="clink-val">+94 765 369 064</div></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="status-panel">
+          <div class="status-header"><div class="status-dot"></div><div class="status-title">Available for Work</div></div>
+          <div class="status-lines">
+            <div class="sl"><span class="sl-key">status</span><span class="sl-val">"open_to_offers"</span></div>
+            <div class="sl"><span class="sl-key">type</span><span class="sl-val">"fulltime | freelance"</span></div>
+            <div class="sl"><span class="sl-key">mode</span><span class="sl-val">"remote | onsite"</span></div>
+            <div class="sl"><span class="sl-key">location</span><span class="sl-val">"Sri Lanka 🇱🇰"</span></div>
+            <div class="sl"><span class="sl-key">notice</span><span class="sl-val">"immediate"</span></div>
+          </div>
+          <a href="mailto:thulaxanuthayakumar@gmail.com" class="btn-main" style="width:100%;justify-content:center;margin-top:4px">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Send Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span style="color:var(--cyan)">thulaxan</span><span style="color:var(--text3)">@dev</span><span style="color:var(--text3)">:~$</span>
+  &nbsp;built with passion · Sri Lanka ·
+  <a href="https://linkedin.com/in/thulaxan" target="_blank">LinkedIn</a> ·
+  <a href="https://github.com/ThulaxanUthayakumar" target="_blank">GitHub</a> ·
+  <a href="https://ieeexplore.ieee.org/document/10698527" target="_blank" style="color:#fbbf24">IEEE</a>
+</footer>
+
+<script>
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+const SYMBOLS = [
+  'const','let','async','await','import','export','return','function',
+  'class','interface','type','React','Node','MongoDB','.NET','Java','C#',
+  'PHP','Python','SQL','AWS','Git','API','REST','GraphQL',
+  '{ }','</>','[ ]','()=>','&&','||','++','===','npm','yarn',
+  '#include','void','public','private','static','override'
+];
+
+function init() {
+  resize();
+  particles = [];
+  const n = Math.floor(W * H / 16000);
+  for (let i = 0; i < n; i++) {
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      sym: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+      vy: 0.2 + Math.random() * 0.4,
+      vx: (Math.random() - 0.5) * 0.15,
+      sz: 10 + Math.random() * 7,
+      op: 0.06 + Math.random() * 0.18,
+      col: Math.random() > 0.5 ? '#3b82f6' : (Math.random() > 0.5 ? '#60a5fa' : '#06b6d4')
+    });
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const p of particles) {
+    ctx.save();
+    ctx.globalAlpha = p.op;
+    ctx.fillStyle = p.col;
+    ctx.font = `${Math.round(p.sz)}px 'Courier New',monospace`;
+    ctx.fillText(p.sym, p.x, p.y);
+    ctx.restore();
+    p.y -= p.vy; p.x += p.vx;
+    if (p.y < -20) { p.y = H + 10; p.x = Math.random() * W; p.sym = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]; }
+    if (p.x < -60) p.x = W + 5;
+    if (p.x > W + 60) p.x = -5;
+  }
+  requestAnimationFrame(draw);
+}
+
+init(); draw();
+window.addEventListener('resize', init);
+
+document.querySelectorAll('.filt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.pcard').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'flex' : 'none';
+    });
+  });
+});
+
+const roles = ['Full Stack Engineer','MERN Stack Developer','React + Node.js Dev','IEEE Researcher','ASP.NET Core Dev','PHP Laravel Dev'];
+let ri = 0, ci = 0, del = false, el = document.getElementById('typed-role');
+function type() {
+  const r = roles[ri];
+  if (!del) {
+    el.textContent = r.slice(0, ++ci);
+    if (ci === r.length) { del = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = r.slice(0, --ci);
+    if (ci === 0) { del = false; ri = (ri + 1) % roles.length; setTimeout(type, 300); return; }
+  }
+  setTimeout(type, del ? 40 : 70);
+}
+type();
+</script>
+</body>
+</html>
